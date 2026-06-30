@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOTÍCIA MUITO IMPORTANTE!</title>
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background grid & glow effects -->
+    <div class="bg-effects">
+        <div class="grid-overlay"></div>
+        <div class="glow-orb red"></div>
+        <div class="glow-orb blue"></div>
+    </div>
+
+    <!-- Alert / Intro Screen -->
+    <main id="alert-screen" class="screen active">
+        <div class="alert-container">
+            <div class="beacon-wrapper">
+                <span class="beacon-ring"></span>
+                <span class="beacon-core"></span>
+            </div>
+            
+            <div class="alert-tag">ALERTA URGENTE</div>
+            
+            <h1 class="alert-title">
+                <span>NOTÍCIA</span>
+                <span class="highlight">MUITO IMPORTANTE!</span>
+            </h1>
+            
+            <p class="alert-subtitle">
+                Uma transmissão importante foi preparada. Clique no botão abaixo para desbloquear e reproduzir os detalhes.
+            </p>
+            
+            <button id="open-btn" class="btn-primary" aria-label="Abrir Notícia">
+                <span class="btn-text">ABRIR NOTÍCIA</span>
+                <span class="btn-icon">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 5V19L19 12L8 5Z" fill="currentColor"/>
+                    </svg>
+                </span>
+                <span class="btn-glow"></span>
+            </button>
+        </div>
+        
+        <footer class="alert-footer">
+            <div class="footer-ticker">
+                <div class="ticker-content">
+                    • EMISSÃO ESPECIAL • AGUARDANDO DECODIFICAÇÃO • TRANSMISSÃO SEGURO • CANAL PRIVADO • ESTADO DE ATENÇÃO 
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Video / Broadcast Screen -->
+    <section id="video-screen" class="screen">
+        <!-- Close/Back button to return to alert screen if needed -->
+        <button id="close-btn" class="btn-close" aria-label="Fechar Notícia">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z" fill="currentColor"/>
+            </svg>
+            <span>Fechar Transmissão</span>
+        </button>
+
+        <div class="video-container">
+            <!-- The video player -->
+            <video id="news-video" playsinline poster="poster.png">
+                <!-- User's video file -->
+                <source src="jerónimo.mp4" type="video/mp4">
+                <!-- Fallback public video so it works out-of-the-box before they add their file -->
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-breaking-news-screen-broadcast-background-4530-large.mp4" type="video/mp4">
+                O seu navegador não suporta a tag de vídeo.
+            </video>
+
+            <!-- Custom Premium Controls (Overlay) -->
+            <div class="video-controls-overlay">
+                <!-- Loading State / Fallback Notice -->
+                <div id="video-loading" class="video-loading-indicator">
+                    <div class="spinner"></div>
+                    <p class="loading-text">A iniciar transmissão...</p>
+                    <p class="helper-text">Se o vídeo não carregar, coloque o seu ficheiro <code class="file-code">jerónimo.mp4</code> nesta pasta.</p>
+                </div>
+
+                <!-- Custom Control Bar -->
+                <div class="control-bar">
+                    <button id="play-pause-btn" class="control-btn" aria-label="Play/Pause">
+                        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 5V19L19 12L8 5Z"/>
+                        </svg>
+                        <svg class="icon-pause hidden" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 19H10V5H6V19ZM14 5V19H18V5H14Z"/>
+                        </svg>
+                    </button>
+
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-filled"></div>
+                        </div>
+                    </div>
+
+                    <div class="time-display">
+                        <span id="current-time">0:00</span> / <span id="duration-time">0:00</span>
+                    </div>
+
+                    <button id="mute-btn" class="control-btn" aria-label="Mute/Unmute">
+                        <svg class="icon-unmuted" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 9V15H7L12 20V4L7 9H3ZM16.5 12C16.5 10.23 15.48 8.71 14 8V16C15.48 15.29 16.5 13.77 16.5 12ZM14 3.23V5.29C16.89 6.15 19 8.83 19 12C19 15.17 16.89 17.85 14 18.71V20.77C18.01 19.86 21 16.28 21 12C21 7.72 18.01 4.14 14 3.23Z"/>
+                        </svg>
+                        <svg class="icon-muted hidden" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M16.5 12C16.5 10.23 15.48 8.71 14 8V10.88L16.26 13.14C16.41 12.78 16.5 12.4 16.5 12ZM19 12C19 12.9 18.82 13.75 18.48 14.53L20.02 16.07C20.64 14.87 21 13.48 21 12C21 7.72 18.01 4.14 14 3.23V5.29C16.89 6.15 19 8.83 19 12ZM4.27 3L3 4.27L7.73 9H3V15H7L12 20V13.27L16.25 17.52C15.58 18.04 14.83 18.44 14 18.66V20.72C15.38 20.44 16.63 19.78 17.67 18.94L20.73 22L22 20.73L4.27 3ZM12 4L9.91 6.09L12 8.18V4Z"/>
+                        </svg>
+                    </button>
+                    
+                    <button id="fullscreen-btn" class="control-btn" aria-label="Fullscreen">
+                        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transition Flash Overlay -->
+    <div id="flash-overlay"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
